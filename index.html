@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>ChatPro Ads</title>
+  <style>
+    html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+    body{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
+    #ad{display:block;max-width:100%;overflow:hidden}
+  </style>
+</head>
+<body>
+  <div id="ad" aria-label="Advertisement"></div>
+  <script>
+    (function () {
+      "use strict";
+      var type = new URLSearchParams(window.location.search).get("type");
+      var config = {
+        "320": {
+          key: "b1ea34a3b5228c283e486f2cafb7e604",
+          width: 320,
+          height: 50,
+          src: "https://bicea.org/22/b1ea34a3b5228c283e486f2cafb7e604"
+        },
+        "300": {
+          key: "8977a76d02af35c2550aefab1ea1354e",
+          width: 300,
+          height: 250,
+          src: "https://bicea.org/22/8977a76d02af35c2550aefab1ea1354e"
+        }
+      }[type];
+      if (!config) {
+        document.getElementById("ad").textContent = "Unsupported ad format.";
+        return;
+      }
+      document.documentElement.style.width = config.width + "px";
+      document.documentElement.style.height = config.height + "px";
+      document.body.style.width = config.width + "px";
+      document.body.style.height = config.height + "px";
+      var host = document.getElementById("ad");
+      host.style.width = config.width + "px";
+      host.style.height = config.height + "px";
+      window.atOptions = {
+        key: config.key,
+        format: "iframe",
+        height: config.height,
+        width: config.width,
+        params: {}
+      };
+      var script = document.createElement("script");
+      script.async = true;
+      script.src = config.src;
+      document.body.appendChild(script);
+    })();
+  </script>
+</body>
+</html>
